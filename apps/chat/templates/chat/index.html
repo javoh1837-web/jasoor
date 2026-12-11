@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>General</h1>
+
+<ul id="messages"></ul>
+
+<input id="text" type="text" maxlength="1000" autocomplete="off">
+<button id="send" type="button">Send</button>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script>
+  const CHAT_ID = 1;
+  const socket = io();
+
+  socket.on("connect", () => socket.emit("join", { chat_id: CHAT_ID }));
+
+  socket.on("message", (m) => {
+    const li = document.createElement("li");
+    li.textContent = m.user + ": " + m.text;
+    messages.appendChild(li);
+  });
+
+  function send() {
+    const t = text.value.trim();
+    if (!t) return;
+    socket.emit("message", { chat_id: CHAT_ID, text: t });
+    text.value = "";
+  }
+
+  send_btn = document.getElementById("send");
+  send_btn.onclick = send;
+  text.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+</script>
+{% endblock %}

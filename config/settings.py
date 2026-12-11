@@ -21,12 +21,16 @@ class BaseConfig:
     INSTALLED_APPS = [
         "apps.main",
         "apps.accounts",
+        "apps.chat",
         # forge:apps
     ]
 
     # Flask-SQLAlchemy
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "sqlite:///app.db")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    # Flask-SocketIO
+    SOCKETIO_CORS_ORIGINS = os.getenv("SOCKETIO_CORS_ORIGINS", "*")
 
     # forge:settings
 

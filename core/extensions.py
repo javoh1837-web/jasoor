@@ -10,6 +10,7 @@ please keep those comments.
 from flask_admin import Admin
 from flask_login import LoginManager
 from flask_migrate import Migrate
+from flask_socketio import SocketIO
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
 
@@ -23,6 +24,7 @@ migrate = Migrate()
 login_manager = LoginManager()
 csrf = CSRFProtect()
 admin = Admin(name="Admin", index_view=SecureAdminIndexView())
+socketio = SocketIO()
 # forge:instances
 
 
@@ -35,4 +37,5 @@ def init_extensions(app):
     login_manager.login_message_category = "warning"
     csrf.init_app(app)
     admin.init_app(app)
+    socketio.init_app(app, cors_allowed_origins=app.config["SOCKETIO_CORS_ORIGINS"])
     # forge:init
