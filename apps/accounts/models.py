@@ -10,6 +10,7 @@ class User(UserMixin, TimestampMixin, db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(255), unique=True, nullable=False, index=True)
+    username = db.Column(db.String(32), nullable=True)
     password_hash = db.Column(db.String(255), nullable=False)
     is_admin = db.Column(db.Boolean, default=False, nullable=False)
 
@@ -18,6 +19,10 @@ class User(UserMixin, TimestampMixin, db.Model):
 
     def check_password(self, password: str) -> bool:
         return check_password_hash(self.password_hash, password)
+
+    @property
+    def display_name(self) -> str:
+        return self.username or self.email.split("@")[0]
 
     def __repr__(self):
         return f"<User {self.email}>"

@@ -3,7 +3,11 @@
 {% block content %}
 <h1>General</h1>
 
-<ul id="messages"></ul>
+<ul id="messages">
+  {% for m in messages %}
+    <li>{{ m.user.display_name }}: {{ m.text }}</li>
+  {% endfor %}
+</ul>
 
 <input id="text" type="text" maxlength="1000" autocomplete="off">
 <button id="send" type="button">Send</button>
@@ -28,8 +32,7 @@
     text.value = "";
   }
 
-  send_btn = document.getElementById("send");
-  send_btn.onclick = send;
+  document.getElementById("send").onclick = send;
   text.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
 </script>
 {% endblock %}
