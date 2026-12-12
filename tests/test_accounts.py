@@ -5,7 +5,11 @@ def test_profile_requires_login(client):
 
 
 def test_register_login_logout(client):
-    credentials = {"email": "user@example.com", "password": "s3cret-pass"}
+    credentials = {
+        "email": "user@example.com",
+        "username": "tester",
+        "password": "s3cret-pass",
+    }
 
     response = client.post("/accounts/register", data=credentials)
     assert response.status_code == 302  # registered and logged in
@@ -23,9 +27,15 @@ def test_register_login_logout(client):
 
 
 def test_duplicate_email_rejected(client):
-    credentials = {"email": "dup@example.com", "password": "s3cret-pass"}
+    credentials = {
+        "email": "dup@example.com",
+        "username": "dupuser",
+        "password": "s3cret-pass",
+    }
     client.post("/accounts/register", data=credentials)
     client.post("/accounts/logout")
-    again = client.post("/accounts/register", data=credentials)
+    again = client.post(
+        "/accounts/register", data={**credentials, "username": "dupuser2"}
+    )
     assert again.status_code == 200
     assert b"already registered" in again.data
