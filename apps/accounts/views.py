@@ -1,3 +1,5 @@
+import re
+
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
@@ -28,14 +30,28 @@ def _find_user(email):
     ).scalar_one_or_none()
 
 
+def _username_taken(username):
+    return (
+        db.session.execute(
+            db.select(User).where(db.func.lower(User.username) == username.lower())
+        ).first()
+        is not None
+    )
+
+
 @bp.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
+        username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         error = None
         if "@" not in email:
             error = "Enter a valid email address."
+        elif not re.fullmatch(r"[A-Za-z0-9_]{3,32}", username):
+            error = "Username must be 3-32 letters, numbers or underscores."
+        elif _username_taken(username):
+            error = "This username is already taken."
         elif len(password) < 8:
             error = "Password must be at least 8 characters."
         elif _find_user(email):
@@ -43,7 +59,7 @@ def register():
         if error:
             flash(error, "error")
         else:
-            user = User(email=email)
+            user = User(email=email, username=username)
             user.set_password(password)
             db.session.add(user)
             db.session.commit()

@@ -33,6 +33,6 @@ def on_message(data):
     db.session.commit()
     emit(
         "message",
-        {"user": current_user.email, "text": msg.text},
+        {"user": current_user.display_name, "text": msg.text},
         to=f"chat:{chat.id}",
     )

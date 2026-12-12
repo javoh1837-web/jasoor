@@ -7,6 +7,7 @@
   <form method="post" class="stack">
     {% include "accounts/_csrf.html" %}
     <input type="email" name="email" placeholder="Email" required autofocus>
+    <input type="text" name="username" placeholder="Username (3-32 characters)" minlength="3" maxlength="32" required>
     <input type="password" name="password" placeholder="Password (min. 8 characters)" minlength="8" required>
     <button type="submit">Register</button>
   </form>
