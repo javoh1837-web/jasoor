@@ -7,3 +7,4 @@ Flask-Login
 Flask-WTF
 Flask-Admin>=2.0
 Flask-SocketIO
+Flask-Limiter

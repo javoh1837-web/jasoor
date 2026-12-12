@@ -7,7 +7,8 @@
     "login",
     "wtf",
     "admin",
-    "socketio"
+    "socketio",
+    "limiter"
   ],
   "apps": [
     "apps.main",

@@ -8,6 +8,8 @@ please keep those comments.
 """
 
 from flask_admin import Admin
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from flask_login import LoginManager
 from flask_migrate import Migrate
 from flask_socketio import SocketIO
@@ -25,6 +27,7 @@ login_manager = LoginManager()
 csrf = CSRFProtect()
 admin = Admin(name="Admin", index_view=SecureAdminIndexView())
 socketio = SocketIO()
+limiter = Limiter(key_func=get_remote_address)
 # forge:instances
 
 
@@ -38,4 +41,5 @@ def init_extensions(app):
     csrf.init_app(app)
     admin.init_app(app)
     socketio.init_app(app, cors_allowed_origins=app.config["SOCKETIO_CORS_ORIGINS"])
+    limiter.init_app(app)
     # forge:init

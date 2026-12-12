@@ -13,7 +13,12 @@
     <nav>
       {% if current_user is defined %}
         {% if current_user.is_authenticated %}
-          <a href="{{ url_for('accounts.profile') }}">{{ current_user.email }}</a>
+          <a href="{{ url_for('chat.index') }}">Chat</a>
+          <a href="{{ url_for('accounts.profile') }}">{{ current_user.display_name }}</a>
+          <form method="post" action="{{ url_for('accounts.logout') }}" style="display:inline">
+            {% include "accounts/_csrf.html" %}
+            <button type="submit">Log out</button>
+          </form>
         {% else %}
           <a href="{{ url_for('accounts.login') }}">Log in</a>
           <a href="{{ url_for('accounts.register') }}">Register</a>

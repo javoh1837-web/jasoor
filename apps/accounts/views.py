@@ -3,7 +3,7 @@ import re
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
-from core.extensions import db
+from core.extensions import db, limiter
 
 from .models import User
 
@@ -40,6 +40,7 @@ def _username_taken(username):
 
 
 @bp.route("/register", methods=["GET", "POST"])
+@limiter.limit("5 per hour", methods=["POST"])
 def register():
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
@@ -70,6 +71,7 @@ def register():
 
 
 @bp.route("/login", methods=["GET", "POST"])
+@limiter.limit("10 per minute", methods=["POST"])
 def login():
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
