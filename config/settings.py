@@ -10,6 +10,9 @@ load_dotenv(BASE_DIR / ".env")
 
 INSECURE_KEY = "insecure-dev-key-change-me"
 
+_origins = os.getenv("SOCKETIO_CORS_ORIGINS", "*")
+SOCKETIO_ORIGINS = "*" if _origins == "*" else [o.strip() for o in _origins.split(",")]
+
 
 class BaseConfig:
     BASE_DIR = BASE_DIR
@@ -30,7 +33,7 @@ class BaseConfig:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # Flask-SocketIO
-    SOCKETIO_CORS_ORIGINS = os.getenv("SOCKETIO_CORS_ORIGINS", "*")
+    SOCKETIO_CORS_ORIGINS = SOCKETIO_ORIGINS
 
     # Flask-Limiter
     RATELIMIT_DEFAULT = os.getenv("RATELIMIT_DEFAULT", "200 per day;50 per hour")
